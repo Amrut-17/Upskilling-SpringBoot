@@ -9,6 +9,8 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 
 @Service
 @AllArgsConstructor
@@ -17,10 +19,35 @@ public class CategoryService {
 
     private CategoryRepository categoryRepository;
 
-    // CREATE CATEGORY
+    // create category
     public CategoryDTO createCategory(CategoryDTO categoryDTO){
-        Category category = CategoryMapper.toCategoryEntity(categoryDTO);
-        category = categoryRepository.save(category);
-        return CategoryMapper.toCategoryDTO(category);
+
+        return CategoryMapper
+                .toCategoryDTO(categoryRepository
+                        .save(CategoryMapper
+                                .toCategoryEntity(categoryDTO)));
     }
+
+
+    // get all categories
+    public List<CategoryDTO> getAllCategories(){
+        return categoryRepository.findAll().stream().map(CategoryMapper::toCategoryDTO).toList();
+    }
+
+
+    // get category by id
+    public CategoryDTO getCategoryById(Long id){
+        return CategoryMapper.toCategoryDTO(categoryRepository
+                .findById(id)
+                .orElseThrow(() -> new RuntimeException("No Category Found")));
+    }
+
+    // delete category by id
+    public String deleteCategory(Long id){
+        categoryRepository.deleteById(id);
+        return "Category Deleted Successfully!";
+    }
+
+
+
 }
