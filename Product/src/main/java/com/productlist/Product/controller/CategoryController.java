@@ -2,6 +2,8 @@ package com.productlist.Product.controller;
 
 
 import com.productlist.Product.dto.CategoryDTO;
+import com.productlist.Product.entity.Category;
+import com.productlist.Product.exceptions.CategoryAlreadyExistException;
 import com.productlist.Product.service.CategoryService;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -19,8 +21,14 @@ public class CategoryController {
     private CategoryService categoryService;
 
     @PostMapping
-    public ResponseEntity<CategoryDTO> createCategory(@RequestBody CategoryDTO categoryDTO){
-        return new ResponseEntity<>(categoryService.createCategory(categoryDTO), HttpStatus.CREATED);
+    public ResponseEntity<?> createCategory(@RequestBody CategoryDTO categoryDTO){
+
+        // handling the category already exist exception
+            return ResponseEntity
+                    .status(HttpStatus.CREATED)
+                    .body(categoryService.createCategory(categoryDTO));
+
+        //return new ResponseEntity<>(categoryService.createCategory(categoryDTO), HttpStatus.CREATED);
     }
 
     // get all categories

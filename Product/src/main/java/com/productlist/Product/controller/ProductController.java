@@ -19,9 +19,13 @@ public class ProductController {
 
     //create product
     @PostMapping
-    public ResponseEntity<ProductDTO> createProduct(@RequestBody ProductDTO productDTO){
+    public ResponseEntity<?> createProduct(@RequestBody ProductDTO productDTO){
 
-        return new ResponseEntity<>(productService.createProduct(productDTO), HttpStatus.CREATED);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(productService.createProduct(productDTO));
+
+//        return new ResponseEntity<>(productService.createProduct(productDTO), HttpStatus.CREATED);
     }
 
     //get list of all products

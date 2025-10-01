@@ -4,6 +4,7 @@ package com.productlist.Product.service;
 import com.productlist.Product.dto.ProductDTO;
 import com.productlist.Product.entity.Category;
 import com.productlist.Product.entity.Product;
+import com.productlist.Product.exceptions.CategoryNotFoundException;
 import com.productlist.Product.mapper.ProductMapper;
 import com.productlist.Product.repository.CategoryRepository;
 import com.productlist.Product.repository.ProductRepository;
@@ -24,7 +25,7 @@ public class ProductService {
     public ProductDTO createProduct(ProductDTO productDTO){
 
         Category category = categoryRepository.findById(productDTO.getCategoryId())
-                .orElseThrow(() -> new RuntimeException("Category id not found"));
+                .orElseThrow(() -> new CategoryNotFoundException("Category id not found"));
 
         Product product = ProductMapper.toProductEntity(productDTO, category);
         product = productRepository.save(product);
