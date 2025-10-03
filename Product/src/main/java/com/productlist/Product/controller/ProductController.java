@@ -6,6 +6,7 @@ import com.productlist.Product.service.ProductService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public class ProductController {
     private ProductService productService;
 
     //create product
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
     @PostMapping
     public ResponseEntity<?> createProduct(@RequestBody ProductDTO productDTO){
 
@@ -40,12 +42,16 @@ public class ProductController {
         return productService.getProductById(id);
     }
 
+
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
     // delete the product
     @DeleteMapping("/{id}")
     public String deleteProductById(@PathVariable Long id){
         return productService.deleteProductById(id);
     }
 
+
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
     //update product
     @PutMapping("/{id}")
     public ProductDTO updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO){
